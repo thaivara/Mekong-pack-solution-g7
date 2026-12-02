@@ -41,3 +41,31 @@ document.addEventListener("keydown", (e) => {
     searchInput.blur();
   }
 });
+  // hamburger menu
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navBar = document.getElementById("nav-bar");
+
+      function setMenu(open) {
+        navBar.classList.toggle("open", open);
+        menuToggle.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", open);
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      menuToggle.addEventListener("click", () =>
+        setMenu(!navBar.classList.contains("open")),
+      );
+      // close after choosing a link
+      navBar.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => setMenu(false)),
+      );
+      // close on Escape, outside click, or when the screen gets wide
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setMenu(false);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".header")) setMenu(false);
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) setMenu(false);
+      });
